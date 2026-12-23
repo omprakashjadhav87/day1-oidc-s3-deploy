@@ -1,18 +1,22 @@
-name: depoy to s3
+name: Deploy to S3
+
 on:
- push:
-  branches:[main]
+  push:
+    branches: [ main ]
+
 permissions:
- id-token: write
- contents: read
+  id-token: write
+  contents: read
+
 jobs:
-deploy:
- runs-on: ubuntu-latest
- environment: producation
-steps:
-  - uses: actions/checkout@v4
-  - uses: aws-actions/configure-aws-credentials@v4
-  with
-   role-to-assume: arn:aws:iam::381940662662:role/github-oidc-s3-deploy
-   aws-region: us-east-1
-  - run: aws  s3 sync . s3://omee-demo-123-381940662662-us-east-1-an --exclude ".git/*" --exclude ".github/*"
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::381940662662:role/github-oidc-s3-deploy-role
+          aws-region: us-east-1
+      - name: Deploy to S3
+        run: aws s3 sync . s3://omee-demo-123-381940662662-us-east-1-an --exclude ".git/*" --exclude ".github/*"
