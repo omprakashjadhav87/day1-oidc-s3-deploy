@@ -15,4 +15,4 @@ steps:
   with
    role-to-assume: arn:aws:iam::381940662662:role/github-oidc-s3-deploy
    aws-region: us-east-1
-  - runs: aws  s3 sync . s3//omee-demo-123-381940662662-us-east-1-an --exclude ".git/*" --exclude ".github/*"
+  - run: aws  s3 sync . s3://omee-demo-123-381940662662-us-east-1-an --exclude ".git/*" --exclude ".github/*"
